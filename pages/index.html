@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AprendeRed | Plataforma de Aprendizaje Comunitario</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body>
+
+    <!-- HEADER Y NAVEGACIÓN ENFOCADA + DESCUBRIBILIDAD -->
+    <header class="main-header">
+        <div class="header-left">
+            <!-- Menú Hamburguesa visible tanto en Mobile como en Desktop (Descubribilidad) -->
+            <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú de accesibilidad y opciones">
+                ☰
+            </button>
+            <div class="logo">
+                <span>🎓</span> AprendeRed
+            </div>
+        </div>
+
+        <!-- Navegación Principal entre Segmentos (Navegación Enfocada) -->
+        <nav class="segment-nav" aria-label="Navegación por segmentos">
+            <button class="nav-btn active" data-target="screen-1" data-i18n="nav_seg1">Segmento 1: Jóvenes</button>
+            <button class="nav-btn" data-target="screen-2" data-i18n="nav_seg2">Segmento 2: Trabajadores</button>
+            <button class="nav-btn" data-target="screen-3" data-i18n="nav_seg3">Segmento 3: Municipalidad</button>
+        </nav>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE HAMBURGUESA (DISEÑO INCLUSIVO: TAMAÑO LETRA, CONTRASTE E IDIOMAS) -->
+    <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <h3>⚙️ <span data-i18n="acc_title">Accesibilidad e Inclusión</span></h3>
+            <button id="closeDrawerBtn" class="close-btn" aria-label="Cerrar menú">✕</button>
+        </div>
+        
+        <div class="drawer-section">
+            <p class="drawer-label" data-i18n="font_size_label">Tamaño de letra (Autonomía):</p>
+            <div class="btn-group">
+                <button id="fontDecrease" class="tool-btn">A-</button>
+                <button id="fontReset" class="tool-btn">Restablecer</button>
+                <button id="fontIncrease" class="tool-btn">A+</button>
+            </div>
+        </div>
+
+        <div class="drawer-section">
+            <p class="drawer-label" data-i18n="contrast_label">Visualización:</p>
+            <button id="contrastToggle" class="tool-btn full-width">🌓 <span data-i18n="high_contrast">Modo Alto Contraste</span></button>
+        </div>
+
+        <div class="drawer-section">
+            <p class="drawer-label" data-i18n="lang_label">Seleccionar Idioma:</p>
+            <select id="languageSelector" class="lang-select" aria-label="Seleccionar idioma">
+                <option value="es">🇵🇪 Español</option>
+                <option value="qu">🏔️ Quechua (Runasimi)</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+        </div>
+    </aside>
+
+    <!-- BARRA DE PROGRESO (USABILIDAD: VISIBILIDAD DEL ESTADO DEL SISTEMA) -->
+    <div class="progress-wrapper">
+        <div class="progress-info">
+            <span id="progressText">Progreso de exploración: Paso 1 de 3 (Jóvenes Practicantes)</span>
+            <span id="progressPercent">33%</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill" style="width: 33%;"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE LAS 3 PANTALLAS -->
+    <main class="container">
+
+        <!-- =========================================================
+             PANTALLA 1: JÓVENES PRACTICANTES (18 AÑOS A MÁS)
+             ========================================================= -->
+        <section id="screen-1" class="screen active">
+            <div class="screen-header">
+                <span class="badge">🧑‍🎓 <span data-i18n="seg1_badge">Segmento 1: Jóvenes Practicantes (18+)</span></span>
+                <h1 data-i18n="seg1_title">Explora Actividades Prácticas y Materiales</h1>
+                <p data-i18n="seg1_desc">Encuentros cortos de formación, intercambio de conocimientos y guías rápidas fuera de la educación formal.</p>
+            </div>
+
+            <!-- HUMAN-AI INTERACTION: IA GENERATIVA -->
+            <div class="ai-box">
+                <div class="ai-header">
+                    <span>✨ <strong>IA Generativa de Temas Nuevos</strong></span>
+                    <button id="btnAiGen" class="ai-action-btn">🤖 Activar Mensajes IA</button>
+                </div>
+                <div id="aiGenOutput" class="ai-output hidden">
+                    <p id="aiGenText">Haz clic en el botón para descubrir una ruta de aprendizaje generada por IA.</p>
+                </div>
+            </div>
+
+            <!-- ARQUITECTURA DE INFORMACIÓN: REVELACIÓN PROGRESIVA -->
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>🚀 Taller Express: Diseño UX y Prototipado</h3>
+                    <p>Sesión práctica de 90 minutos con mentores locales.</p>
+                    <button class="reveal-btn" data-reveal="rev-1">👁️ Ver materiales de consulta</button>
+                    <div id="rev-1" class="revealed-content hidden">
+                        <ul>
+                            <li>📄 Guía PDF: Heurísticas de Nielsen aplicadas.</li>
+                            <li>🎥 Video corto: Arquitectura de información básica.</li>
+                            <li>📅 Sábado 10:00 AM - Centro Juvenil Municipal.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>💻 Laboratorio: Automatización con JS</h3>
+                    <p>Aprende a conectar interfaces web con lógica real.</p>
+                    <button class="reveal-btn" data-reveal="rev-2">👁️ Ver materiales de consulta</button>
+                    <div id="rev-2" class="revealed-content hidden">
+                        <ul>
+                            <li>📄 Cheat Sheet: Manipulación del DOM.</li>
+                            <li>🔗 Repositorio de ejercicios prácticos.</li>
+                            <li>📅 Miércoles 4:00 PM - Aula Digital.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- FORMULARIO SEGMENTO 1: ENVIAR MENSAJE (PREVENCIÓN DE ERRORES) -->
+            <div class="form-card">
+                <h2>💬 <span data-i18n="seg1_form_title">Enviar Mensaje a Coordinación Juvenil</span></h2>
+                <form id="formSeg1" novalidate>
+                    <div class="form-group">
+                        <label for="s1Name">Nombre completo *</label>
+                        <input type="text" id="s1Name" placeholder="Ej. Camila Rojas" required>
+                        <small class="error-msg" id="err-s1Name"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="s1Topic">Tema de interés *</label>
+                        <select id="s1Topic" required>
+                            <option value="">-- Selecciona una actividad --</option>
+                            <option value="ux">Diseño UX / UI</option>
+                            <option value="dev">Desarrollo Web</option>
+                            <option value="soft">Habilidades Blandas</option>
+                        </select>
+                        <small class="error-msg" id="err-s1Topic"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="s1Msg">Tu mensaje o consulta breve *</label>
+                        <textarea id="s1Msg" rows="3" placeholder="Escribe qué tema nuevo te gustaría aprender..." required></textarea>
+                        <small class="error-msg" id="err-s1Msg"></small>
+                    </div>
+                    <button type="submit" class="primary-btn">📩 Enviar Mensaje</button>
+                    <div id="feedback-s1" class="feedback-banner hidden"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PANTALLA 2: PERSONAS TRABAJADORAS (20 AÑOS A MÁS)
+             ========================================================= -->
+        <section id="screen-2" class="screen">
+            <div class="screen-header">
+                <span class="badge">💼 <span data-i18n="seg2_badge">Segmento 2: Personas Trabajadoras (20+)</span></span>
+                <h1 data-i18n="seg2_title">Intercambio de Experiencias y Micro-Aprendizaje</h1>
+                <p data-i18n="seg2_desc">Contenido ligero y directo diseñado para actualizar tus habilidades sin saturar tu jornada laboral.</p>
+            </div>
+
+            <!-- HUMAN-AI INTERACTION: INTERFAZ DE CONVERSACIÓN (IA DE VOZ - EVITAR CONTENIDO PESADO) -->
+            <div class="ai-box">
+                <div class="ai-header">
+                    <span>🎙️ <strong>Asistente Conversacional por Voz (Sin lectura pesada)</strong></span>
+                    <button id="btnAiVoice" class="ai-action-btn">🔊 Reproducir Voz de IA</button>
+                </div>
+                <div id="aiVoiceStatus" class="ai-output">
+                    <p>🎧 <em>Presiona el botón para escuchar el resumen auditivo de los encuentros nocturnos de esta semana.</em></p>
+                </div>
+            </div>
+
+            <!-- ARQUITECTURA DE INFORMACIÓN: REVELACIÓN -->
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>⏱️ Gestión Ágil del Tiempo Laboral</h3>
+                    <p>Encuentro de intercambio entre profesionales (45 min).</p>
+                    <button class="reveal-btn" data-reveal="rev-w1">👁️ Ver ficha resumen</button>
+                    <div id="rev-w1" class="revealed-content hidden">
+                        <p>✅ <strong>Modalidad:</strong> Híbrida (Jueves 7:30 PM).</p>
+                        <p>✅ <strong>Material:</strong> Plantilla descargable de priorización.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>📊 Finanzas y Herramientas Digitales</h3>
+                    <p>Casos reales resueltos en comunidad.</p>
+                    <button class="reveal-btn" data-reveal="rev-w2">👁️ Ver ficha resumen</button>
+                    <div id="rev-w2" class="revealed-content hidden">
+                        <p>✅ <strong>Modalidad:</strong> Presencial (Sábado 3:00 PM).</p>
+                        <p>✅ <strong>Material:</strong> Guía rápida en audio y esquemas.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- FORMULARIO SEGMENTO 2: ENVIAR FORMULARIO -->
+            <div class="form-card">
+                <h2>📝 <span data-i18n="seg2_form_title">Enviar Formulario de Inscripción Rápida</span></h2>
+                <form id="formSeg2" novalidate>
+                    <div class="form-group">
+                        <label for="s2Name">Nombre y Apellido *</label>
+                        <input type="text" id="s2Name" placeholder="Ej. Carlos Mendoza" required>
+                        <small class="error-msg" id="err-s2Name"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="s2Schedule">Horario disponible *</label>
+                        <select id="s2Schedule" required>
+                            <option value="">-- Elige un turno --</option>
+                            <option value="noche">Turno Noche (7:00 PM - 8:30 PM)</option>
+                            <option value="sabado">Sábados por la tarde</option>
+                        </select>
+                        <small class="error-msg" id="err-s2Schedule"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="s2Email">Correo electrónico laboral o personal *</label>
+                        <input type="email" id="s2Email" placeholder="carlos@ejemplo.com" required>
+                        <small class="error-msg" id="err-s2Email"></small>
+                    </div>
+                    <button type="submit" class="primary-btn">✅ Enviar Formulario</button>
+                    <div id="feedback-s2" class="feedback-banner hidden"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PANTALLA 3: PERSONAL MUNICIPALIDAD / ADMINISTRADOR
+             ========================================================= -->
+        <section id="screen-3" class="screen">
+            <div class="screen-header">
+                <span class="badge">🏛️ <span data-i18n="seg3_badge">Segmento 3: Municipalidad / Administrador</span></span>
+                <h1 data-i18n="seg3_title">Panel de Gestión y Clasificación de Solicitudes</h1>
+                <p data-i18n="seg3_desc">Administra encuentros comunitarios, organiza solicitudes de asistentes y audita materiales.</p>
+            </div>
+
+            <!-- ARQUITECTURA DE INFORMACIÓN: CLASIFICACIÓN MÚLTIPLE (BOTÓN DIVIDIR TEXTO) -->
+            <div class="admin-tools-bar">
+                <div>
+                    <strong>🗂️ Clasificación Múltiple de Reporte:</strong>
+                    <span class="helper-text">Alterna entre vista unificada o dividida por categorías.</span>
+                </div>
+                <button id="btnSplitText" class="secondary-btn">📑 Dividir Texto por Categorías</button>
+            </div>
+
+            <div id="classificationContainer" class="classification-box single-view">
+                <div class="class-block">
+                    <h4>📌 Resumen Operativo General</h4>
+                    <p>Actualmente se registran 48 asistentes activos distribuidos en 3 talleres municipales. Los jóvenes practicantes demandan habilidades digitales, mientras que los trabajadores priorizan horarios nocturnos.</p>
+                </div>
+                <div class="class-block">
+                    <h4>📦 Estado de Materiales de Consulta</h4>
+                    <p>12 guías prácticas publicadas y validadas. 3 materiales pendientes de traducción al Quechua para ampliar cobertura inclusiva.</p>
+                </div>
+            </div>
+
+            <!-- HUMAN-AI INTERACTION: IA DE INFORMACIÓN (ORGANIZAR SOLICITUDES) -->
+            <div class="ai-box">
+                <div class="ai-header">
+                    <span>🧠 <strong>IA de Información (Organizador de Solicitudes)</strong></span>
+                    <button id="btnAiInfo" class="ai-action-btn">📋 Ver Listas de Solicitudes IA</button>
+                </div>
+                <div id="aiInfoOutput" class="ai-output hidden">
+                    <p class="ai-tag">✨ Solicitudes clasificadas automáticamente por prioridad:</p>
+                    <ul class="request-list">
+                        <li><strong>[Alta]</strong> María Quispe (21 años) — Solicita taller de Diseño Web básico.</li>
+                        <li><strong>[Media]</strong> Jorge Huamán (34 años) — Solicita intercambio de Gestión de Proyectos.</li>
+                        <li><strong>[Alta]</strong> Lucía Paredes (19 años) — Solicita materiales de consulta en PDF.</li>
+                        <li><strong>[Baja]</strong> Andrés Salazar (28 años) — Propone charla comunitaria de Excel.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FORMULARIO SEGMENTO 3: ENVIAR CONSULTA -->
+            <div class="form-card">
+                <h2>🔎 <span data-i18n="seg3_form_title">Enviar Consulta Administrativa</span></h2>
+                <form id="formSeg3" novalidate>
+                    <div class="form-group">
+                        <label for="s3Admin">Nombre del Responsable Municipal *</label>
+                        <input type="text" id="s3Admin" placeholder="Ej. Lic. Elena Vargas" required>
+                        <small class="error-msg" id="err-s3Admin"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="s3Area">Área o Gerencia *</label>
+                        <select id="s3Area" required>
+                            <option value="">-- Selecciona área --</option>
+                            <option value="juventud">Subgerencia de Juventud</option>
+                            <option value="desarrollo">Desarrollo Económico y Empleo</option>
+                            <option value="cultura">Educación y Cultura</option>
+                        </select>
+                        <small class="error-msg" id="err-s3Area"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="s3Query">Detalle de la consulta o auditoría *</label>
+                        <textarea id="s3Query" rows="3" placeholder="Ingrese los parámetros de consulta..." required></textarea>
+                        <small class="error-msg" id="err-s3Query"></small>
+                    </div>
+                    <button type="submit" class="primary-btn">📤 Enviar Consulta</button>
+                    <div id="feedback-s3" class="feedback-banner hidden"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>🎓 AprendeRed</strong>
+                <p>Ampliando el acceso a oportunidades de aprendizaje práctico y comunitario.</p>
+            </div>
+            <div class="footer-links">
+                <span>🌐 Diseño Inclusivo</span>
+                <span>•</span>
+                <span>🧭 Arquitectura de Información</span>
+                <span>•</span>
+                <span>🤖 Human-AI Interaction</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 AprendeRed — Iniciativa de Aprendizaje Abierto. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Referencia relativa a la carpeta js -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
